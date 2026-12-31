@@ -1,9 +1,14 @@
-﻿namespace ToDoApp.Mobile.Models;
+﻿using SQLite;
 
+namespace ToDoApp.Mobile.Models;
+
+[Table("Tareas")]
 public class Tarea
 {
+    [PrimaryKey, AutoIncrement]
     public int Id { get; set; }
 
+    [NotNull]
     public string Titulo { get; set; } = string.Empty;
 
     public string? Descripcion { get; set; }

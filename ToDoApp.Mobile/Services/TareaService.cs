@@ -1,52 +1,68 @@
-﻿using System.Net.Http.Json;
+﻿using SQLite;
 using ToDoApp.Mobile.Models;
 
 namespace ToDoApp.Mobile.Services;
 
 public class TareaService
 {
-    private readonly HttpClient _httpClient;
+    private readonly SQLiteAsyncConnection _database;
+    private readonly Lazy<Task> _inicializacion;
 
-    public TareaService(HttpClient httpClient)
+    public TareaService()
     {
-        _httpClient = httpClient;
+        var ruta = Path.Combine(
+            FileSystem.AppDataDirectory,
+            "ToDoApp.db3"
+        );
+
+        _database = new SQLiteAsyncConnection(ruta);
+
+        _inicializacion = new Lazy<Task>(
+            async () => await _database.CreateTableAsync<Tarea>()
+        );
+    }
+
+    private Task InicializarAsync()
+    {
+        return _inicializacion.Value;
     }
 
     public async Task<List<Tarea>> ObtenerTareasAsync()
     {
-        return await _httpClient.GetFromJsonAsync<List<Tarea>>("tareas")
-               ?? new List<Tarea>();
+        await InicializarAsync();
+
+        return await _database.Table<Tarea>()
+            .OrderByDescending(t => t.FechaCreacion)
+            .ToListAsync();
     }
 
     public async Task<Tarea?> ObtenerTareaAsync(int id)
     {
-        var response = await _httpClient.GetAsync($"tareas/{id}");
+        await InicializarAsync();
 
-        if (!response.IsSuccessStatusCode)
-            return null;
-
-        return await response.Content.ReadFromJsonAsync<Tarea>();
+        return await _database.FindAsync<Tarea>(id);
     }
 
     public async Task<bool> CrearTareaAsync(Tarea tarea)
     {
-        var response = await _httpClient.PostAsJsonAsync("tareas", tarea);
+        await InicializarAsync();
 
-        return response.IsSuccessStatusCode;
+        tarea.FechaCreacion = DateTime.Now;
+
+        return await _database.InsertAsync(tarea) > 0;
     }
 
     public async Task<bool> ActualizarTareaAsync(Tarea tarea)
     {
-        var response = await _httpClient.PutAsJsonAsync(
-            $"tareas/{tarea.Id}", tarea);
+        await InicializarAsync();
 
-        return response.IsSuccessStatusCode;
+        return await _database.UpdateAsync(tarea) > 0;
     }
 
     public async Task<bool> EliminarTareaAsync(int id)
     {
-        var response = await _httpClient.DeleteAsync($"tareas/{id}");
+        await InicializarAsync();
 
-        return response.IsSuccessStatusCode;
+        return await _database.DeleteAsync<Tarea>(id) > 0;
     }
 }

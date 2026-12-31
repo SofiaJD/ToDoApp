@@ -12,14 +12,6 @@ public static class MauiProgram
         builder
             .UseMauiApp<App>();
 
-        var apiUrl = "https://todoapp-api-sofia.onrender.com/api/";
-
-        builder.Services.AddSingleton(new HttpClient
-        {
-            BaseAddress = new Uri(apiUrl),
-            Timeout = TimeSpan.FromSeconds(120)
-        });
-
         builder.Services.AddSingleton<TareaService>();
         builder.Services.AddTransient<MainPage>();
 
