@@ -1,0 +1,316 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="ToDoApp.Mobile.MainPage"
+    Title="ToDoApp"
+    BackgroundColor="#F4F6FA">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- ENCABEZADO -->
+        <VerticalStackLayout
+            Grid.Row="0"
+            Padding="24,25,24,20"
+            BackgroundColor="#2457A6"
+            Spacing="6">
+
+            <Label
+                Text="ToDoApp"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="White"/>
+
+            <Label
+                Text="Organiza tus tareas y mantén todo bajo control."
+                FontSize="13"
+                TextColor="#DCE8FA"/>
+
+        </VerticalStackLayout>
+
+        <!-- CONTENIDO -->
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout
+                Padding="20"
+                Spacing="18">
+
+                <!-- RESUMEN -->
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="12">
+
+                    <Border
+                        Grid.Column="0"
+                        BackgroundColor="White"
+                        StrokeThickness="0"
+                        Padding="15"
+                        StrokeShape="RoundRectangle 12">
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label
+                                Text="Total de tareas"
+                                FontSize="12"
+                                TextColor="#777777"/>
+
+                            <Label
+                                x:Name="lblTotal"
+                                Text="0"
+                                FontSize="25"
+                                FontAttributes="Bold"
+                                TextColor="#2457A6"/>
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <Border
+                        Grid.Column="1"
+                        BackgroundColor="White"
+                        StrokeThickness="0"
+                        Padding="15"
+                        StrokeShape="RoundRectangle 12">
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label
+                                Text="Completadas"
+                                FontSize="12"
+                                TextColor="#777777"/>
+
+                            <Label
+                                x:Name="lblCompletadas"
+                                Text="0"
+                                FontSize="25"
+                                FontAttributes="Bold"
+                                TextColor="#15976B"/>
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </Grid>
+
+                <!-- FORMULARIO -->
+                <Border
+                    BackgroundColor="White"
+                    StrokeThickness="0"
+                    Padding="18"
+                    StrokeShape="RoundRectangle 14">
+
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label
+                            x:Name="lblFormulario"
+                            Text="Nueva tarea"
+                            FontSize="19"
+                            FontAttributes="Bold"
+                            TextColor="#26354A"/>
+
+                        <Label
+                            Text="Título"
+                            FontSize="13"
+                            TextColor="#555555"/>
+
+                        <Entry
+                            x:Name="txtTitulo"
+                            Placeholder="Ej. Estudiar para el examen"
+                            BackgroundColor="#F4F6FA"
+                            TextColor="#26354A"
+                            PlaceholderColor="#999999"/>
+
+                        <Label
+                            Text="Descripción"
+                            FontSize="13"
+                            TextColor="#555555"/>
+
+                        <Editor
+                            x:Name="txtDescripcion"
+                            Placeholder="Agrega una descripción..."
+                            HeightRequest="85"
+                            AutoSize="TextChanges"
+                            BackgroundColor="#F4F6FA"
+                            TextColor="#26354A"
+                            PlaceholderColor="#999999"/>
+
+                        <Button
+                            x:Name="btnGuardar"
+                            Text="Agregar tarea"
+                            Clicked="OnGuardarClicked"
+                            BackgroundColor="#2457A6"
+                            TextColor="White"
+                            CornerRadius="9"
+                            HeightRequest="48"
+                            FontAttributes="Bold"/>
+
+                        <Button
+                            x:Name="btnCancelar"
+                            Text="Cancelar edición"
+                            Clicked="OnCancelarClicked"
+                            IsVisible="False"
+                            BackgroundColor="#E9EDF4"
+                            TextColor="#40516A"
+                            CornerRadius="9"
+                            HeightRequest="42"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- LISTADO -->
+                <VerticalStackLayout Spacing="12">
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <Label
+                            Grid.Column="0"
+                            Text="Mis tareas"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="#26354A"
+                            VerticalOptions="Center"/>
+
+                        <Button
+                            Grid.Column="1"
+                            Text="Actualizar"
+                            Clicked="OnActualizarClicked"
+                            BackgroundColor="#E3EBF8"
+                            TextColor="#2457A6"
+                            FontSize="12"
+                            CornerRadius="8"
+                            HeightRequest="38"
+                            Padding="12,0"/>
+
+                    </Grid>
+
+                    <CollectionView
+                        x:Name="cvTareas"
+                        SelectionMode="None">
+
+                        <CollectionView.EmptyView>
+                            <Border
+                                BackgroundColor="White"
+                                Padding="20"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12">
+
+                                <VerticalStackLayout
+                                    Spacing="8"
+                                    HorizontalOptions="Center">
+
+                                    <Label
+                                        Text="No hay tareas registradas"
+                                        FontSize="15"
+                                        FontAttributes="Bold"
+                                        TextColor="#536176"
+                                        HorizontalTextAlignment="Center"/>
+
+                                    <Label
+                                        Text="Agrega una tarea para comenzar."
+                                        FontSize="12"
+                                        TextColor="#888888"
+                                        HorizontalTextAlignment="Center"/>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+                                <Border
+                                    BackgroundColor="White"
+                                    StrokeThickness="0"
+                                    Padding="15"
+                                    Margin="0,0,0,10"
+                                    StrokeShape="RoundRectangle 12">
+
+                                    <VerticalStackLayout Spacing="10">
+
+                                        <Grid ColumnDefinitions="*,Auto">
+
+                                            <Label
+                                                Grid.Column="0"
+                                                Text="{Binding Titulo}"
+                                                FontSize="16"
+                                                FontAttributes="Bold"
+                                                TextColor="#26354A"
+                                                VerticalOptions="Center"/>
+
+                                            <Label
+                                                Grid.Column="1"
+                                                Text="{Binding Completada, StringFormat='Completada: {0}'}"
+                                                FontSize="10"
+                                                TextColor="#15976B"
+                                                VerticalOptions="Center"/>
+
+                                        </Grid>
+
+                                        <Label
+                                            Text="{Binding Descripcion}"
+                                            FontSize="13"
+                                            TextColor="#777777"
+                                            LineBreakMode="WordWrap"/>
+
+                                        <Label
+                                            Text="{Binding FechaCreacion, StringFormat='Creada: {0:dd/MM/yyyy}'}"
+                                            FontSize="11"
+                                            TextColor="#999999"/>
+
+                                        <Grid
+                                            ColumnDefinitions="*,*,*"
+                                            ColumnSpacing="7">
+
+                                            <Button
+                                                Grid.Column="0"
+                                                Text="Editar"
+                                                Clicked="OnEditarClicked"
+                                                CommandParameter="{Binding Id}"
+                                                BackgroundColor="#E3EBF8"
+                                                TextColor="#2457A6"
+                                                FontSize="11"
+                                                CornerRadius="7"
+                                                Padding="4,0"
+                                                HeightRequest="36"/>
+
+                                            <Button
+                                                Grid.Column="1"
+                                                Text="Estado"
+                                                Clicked="OnEstadoClicked"
+                                                CommandParameter="{Binding Id}"
+                                                BackgroundColor="#E2F4EC"
+                                                TextColor="#15976B"
+                                                FontSize="11"
+                                                CornerRadius="7"
+                                                Padding="4,0"
+                                                HeightRequest="36"/>
+
+                                            <Button
+                                                Grid.Column="2"
+                                                Text="Eliminar"
+                                                Clicked="OnEliminarClicked"
+                                                CommandParameter="{Binding Id}"
+                                                BackgroundColor="#FCE8E8"
+                                                TextColor="#C74747"
+                                                FontSize="11"
+                                                CornerRadius="7"
+                                                Padding="4,0"
+                                                HeightRequest="36"/>
+
+                                        </Grid>
+
+                                    </VerticalStackLayout>
+
+                                </Border>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

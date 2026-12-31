@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ToDoApp.API/ToDoApp.API.csproj" />
+  <Project Path="ToDoApp.Mobile/ToDoApp.Mobile.csproj" />
+</Solution>

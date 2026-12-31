@@ -1,0 +1,44 @@
+@ToDoApp.API_HostAddress = http://localhost:5013
+
+### Obtener todas las tareas
+GET {{ToDoApp.API_HostAddress}}/api/tareas
+Accept: application/json
+
+###
+
+### Obtener una tarea por ID
+GET {{ToDoApp.API_HostAddress}}/api/tareas/1
+Accept: application/json
+
+###
+
+### Registrar una tarea
+POST {{ToDoApp.API_HostAddress}}/api/tareas
+Content-Type: application/json
+
+{
+    "titulo": "Aprender .NET MAUI",
+    "descripcion": "Crear una aplicación que consuma una API REST",
+    "fechaVencimiento": "2026-12-30",
+    "completada": false
+}
+
+###
+
+### Actualizar una tarea
+PUT {{ToDoApp.API_HostAddress}}/api/tareas/1
+Content-Type: application/json
+
+{
+    "id": 1,
+    "titulo": "Aprender .NET MAUI y C#",
+    "descripcion": "Practicar el consumo de servicios REST",
+    "fechaVencimiento": "2026-12-31",
+    "completada": false
+}
+
+###
+
+### Eliminar una tarea
+DELETE {{ToDoApp.API_HostAddress}}/api/tareas/1
+Accept: application/json
