@@ -1,5 +1,4 @@
-﻿
-using Microsoft.Extensions.Logging;
+﻿using Microsoft.Extensions.Logging;
 using ToDoApp.Mobile.Services;
 
 namespace ToDoApp.Mobile;
@@ -13,13 +12,12 @@ public static class MauiProgram
         builder
             .UseMauiApp<App>();
 
-        var apiUrl = DeviceInfo.Platform == DevicePlatform.Android
-     ? "http://10.0.2.2:5013/api/"
-     : "http://localhost:5013/api/";
+        var apiUrl = "https://todoapp-api-sofia.onrender.com/api/";
 
         builder.Services.AddSingleton(new HttpClient
         {
-            BaseAddress = new Uri(apiUrl)
+            BaseAddress = new Uri(apiUrl),
+            Timeout = TimeSpan.FromSeconds(120)
         });
 
         builder.Services.AddSingleton<TareaService>();
